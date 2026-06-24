@@ -1,0 +1,134 @@
+[
+    {
+        "antecedents":"Unturned",
+        "consequents":"Team Fortress 2",
+        "confidence":0.3090909091,
+        "lift":0.9906363636
+    },
+    {
+        "antecedents":"Garry\\s Mod",
+        "consequents":"Team Fortress 2",
+        "confidence":0.2745098039,
+        "lift":0.8798039216
+    },
+    {
+        "antecedents":"Dota 2",
+        "consequents":"Team Fortress 2",
+        "confidence":0.2727272727,
+        "lift":0.8740909091
+    },
+    {
+        "antecedents":"Counter-Strike Global Offensive",
+        "consequents":"Dota 2",
+        "confidence":0.253164557,
+        "lift":0.9835059455
+    },
+    {
+        "antecedents":"Dota 2",
+        "consequents":"Counter-Strike Global Offensive",
+        "confidence":0.2424242424,
+        "lift":0.9835059455
+    },
+    {
+        "antecedents":"Garry\\s Mod",
+        "consequents":"Counter-Strike Global Offensive",
+        "confidence":0.2254901961,
+        "lift":0.9148051626
+    },
+    {
+        "antecedents":"Team Fortress 2",
+        "consequents":"Dota 2",
+        "confidence":0.225,
+        "lift":0.8740909091
+    },
+    {
+        "antecedents":"Unturned",
+        "consequents":"Counter-Strike Global Offensive",
+        "confidence":0.2181818182,
+        "lift":0.885155351
+    },
+    {
+        "antecedents":"Unturned",
+        "consequents":"Dota 2",
+        "confidence":0.2181818182,
+        "lift":0.8476033058
+    },
+    {
+        "antecedents":"Counter-Strike Global Offensive",
+        "consequents":"Team Fortress 2",
+        "confidence":0.2151898734,
+        "lift":0.6896835443
+    },
+    {
+        "antecedents":"Left 4 Dead 2",
+        "consequents":"Team Fortress 2",
+        "confidence":0.2058823529,
+        "lift":0.6598529412
+    },
+    {
+        "antecedents":"Left 4 Dead 2",
+        "consequents":"Dota 2",
+        "confidence":0.1960784314,
+        "lift":0.761734997
+    },
+    {
+        "antecedents":"Left 4 Dead 2",
+        "consequents":"Counter-Strike Global Offensive",
+        "confidence":0.1960784314,
+        "lift":0.7954827501
+    },
+    {
+        "antecedents":"Team Fortress 2",
+        "consequents":"Unturned",
+        "confidence":0.17,
+        "lift":0.9906363636
+    },
+    {
+        "antecedents":"Team Fortress 2",
+        "consequents":"Counter-Strike Global Offensive",
+        "confidence":0.17,
+        "lift":0.6896835443
+    },
+    {
+        "antecedents":"Counter-Strike Global Offensive",
+        "consequents":"Unturned",
+        "confidence":0.1518987342,
+        "lift":0.885155351
+    },
+    {
+        "antecedents":"Counter-Strike Global Offensive",
+        "consequents":"Garry\\s Mod",
+        "confidence":0.1455696203,
+        "lift":0.9148051626
+    },
+    {
+        "antecedents":"Dota 2",
+        "consequents":"Unturned",
+        "confidence":0.1454545455,
+        "lift":0.8476033058
+    },
+    {
+        "antecedents":"Team Fortress 2",
+        "consequents":"Garry\\s Mod",
+        "confidence":0.14,
+        "lift":0.8798039216
+    },
+    {
+        "antecedents":"Counter-Strike Global Offensive",
+        "consequents":"Left 4 Dead 2",
+        "confidence":0.1265822785,
+        "lift":0.7954827501
+    },
+    {
+        "antecedents":"Dota 2",
+        "consequents":"Left 4 Dead 2",
+        "confidence":0.1212121212,
+        "lift":0.761734997
+    },
+    {
+        "antecedents":"Team Fortress 2",
+        "consequents":"Left 4 Dead 2",
+        "confidence":0.105,
+        "lift":0.6598529412
+    }
+]

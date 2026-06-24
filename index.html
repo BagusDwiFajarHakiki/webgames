@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Steam Recommend - Sistem Rekomendasi Game Apriori</title>
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <a href="#" class="logo" id="logo-btn">
+        <i class="fa-brands fa-steam fa-2x" style="color: var(--color-blue)"></i>
+        <span>STEAM<span style="color: var(--color-blue)">.REC</span></span>
+      </a>
+      
+      <!-- Central Search Bar -->
+      <div class="search-wrapper header-search">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" class="search-input" id="search-input" placeholder="Cari game favorit Anda...">
+      </div>
+      
+      <div class="header-right">
+        <button class="cart-btn" id="cart-toggle-btn">
+          <i class="fa-solid fa-shopping-cart"></i>
+          <span>Keranjang</span>
+          <span class="cart-count" id="cart-badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    
+    <!-- PAGE 1: TOKO GAME -->
+    <section id="store-page" class="page-section active">
+      
+      <!-- Filter Bar -->
+      <div class="filter-bar" style="justify-content: center;">
+        <div class="genre-filters" id="genre-filters-container">
+          <div class="genre-badge active" data-genre="all">Semua Genre</div>
+          <!-- Genre Badges will be generated dynamically -->
+        </div>
+      </div>
+
+      <!-- Popular Game Carousel -->
+      <div class="carousel-container" id="carousel-container">
+        <!-- Will be rendered dynamically via JS -->
+      </div>
+
+      <!-- Games Grid -->
+      <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 20px; letter-spacing: 0.5px; border-left: 4px solid var(--color-blue); padding-left: 10px;">
+        DAFTAR GAME
+      </h2>
+      <div class="games-grid" id="games-grid-container">
+        <!-- Will be rendered dynamically via JS -->
+      </div>
+
+    </section>
+
+    <!-- PAGE 2: DETAIL GAME (Halaman Penuh) -->
+    <section id="detail-page" class="page-section">
+      <div class="back-nav">
+        <button class="btn-secondary" id="back-to-store-btn">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Toko
+        </button>
+      </div>
+
+      <div class="detail-container">
+        <!-- Kolom Kiri: Banner, Deskripsi, Rekomendasi -->
+        <div class="detail-main">
+          <div class="detail-banner-wrapper">
+            <img src="" alt="Game Banner" class="detail-banner-img" id="detail-game-img">
+          </div>
+          
+          <!-- Header Row: Tentang Game Ini & Horizontal Stats -->
+          <div class="about-header-row" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--color-border); padding-bottom: 15px; margin-top: 15px; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+            <h3 style="font-size: 20px; font-weight: 800; border-left: 4px solid var(--color-blue); padding-left: 10px; margin: 0;">
+              Tentang Game Ini
+            </h3>
+            
+            <div class="horizontal-stats" style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap; background: rgba(0, 0, 0, 0.15); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: 8px 18px;">
+              <!-- Stat 1: Rating -->
+              <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+                <span style="font-size: 16px; font-weight: 800; color: var(--color-accent); display: flex; align-items: center; gap: 3px;">
+                  <span id="meta-star-rating">-</span><i class="fa-solid fa-star" style="font-size: 12px; margin-top: -2px;"></i>
+                </span>
+                <span id="meta-reviews-count" style="font-size: 11px; color: var(--color-text-muted); margin-top: 1px;">-</span>
+              </div>
+              
+              <div style="width: 1px; height: 28px; background-color: var(--color-border);"></div>
+              
+              <!-- Stat 2: Rating Label -->
+              <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+                <span id="meta-rating-label" style="font-size: 16px; font-weight: 800; color: var(--color-blue);">-</span>
+                <span style="font-size: 11px; color: var(--color-text-muted); margin-top: 1px;">Rating Usia</span>
+              </div>
+              
+              <div style="width: 1px; height: 28px; background-color: var(--color-border);"></div>
+              
+              <!-- Stat 3: Downloads -->
+              <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+                <span id="meta-downloads-count" style="font-size: 16px; font-weight: 800; color: var(--color-green);">-</span>
+                <span style="font-size: 11px; color: var(--color-text-muted); margin-top: 1px;">Downloads</span>
+              </div>
+              
+              <div style="width: 1px; height: 28px; background-color: var(--color-border);"></div>
+              
+              <!-- Stat 4: Download Size -->
+              <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+                <span id="meta-download-size" style="font-size: 16px; font-weight: 800; color: #fff;">-</span>
+                <span style="font-size: 11px; color: var(--color-text-muted); margin-top: 1px;">Ukuran</span>
+              </div>
+              
+              <div style="width: 1px; height: 28px; background-color: var(--color-border);"></div>
+              
+              <!-- Stat 5: Release Year -->
+              <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+                <span id="meta-released-year" style="font-size: 16px; font-weight: 800; color: #fff;">-</span>
+                <span style="font-size: 11px; color: var(--color-text-muted); margin-top: 1px;">Rilis</span>
+              </div>
+            </div>
+          </div>
+          
+          <p class="modal-desc" id="detail-game-desc" style="margin-bottom: 25px; line-height: 1.6;">
+            Deskripsi game lengkap di sini.
+          </p>
+
+          <!-- System Requirements Section -->
+          <div class="specs-section" style="border-top: 1px solid var(--color-border); padding-top: 25px; margin-bottom: 0;">
+            <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 15px; border-left: 4px solid var(--color-blue); padding-left: 10px;">
+              Spesifikasi Sistem
+            </h3>
+            <div class="specs-grid">
+              <div class="specs-column">
+                <h4>MINIMUM:</h4>
+                <ul>
+                  <li><strong>OS:</strong> <span id="spec-min-os">-</span></li>
+                  <li><strong>Processor:</strong> <span id="spec-min-cpu">-</span></li>
+                  <li><strong>Memori:</strong> <span id="spec-min-ram">-</span></li>
+                  <li><strong>Grafis:</strong> <span id="spec-min-gpu">-</span></li>
+                  <li><strong>DirectX:</strong> <span id="spec-min-dx">-</span></li>
+                  <li><strong>Penyimpanan:</strong> <span id="spec-min-hdd">-</span></li>
+                </ul>
+              </div>
+              <div class="specs-column">
+                <h4>DIREKOMENDASIKAN:</h4>
+                <ul>
+                  <li><strong>OS:</strong> <span id="spec-rec-os">-</span></li>
+                  <li><strong>Processor:</strong> <span id="spec-rec-cpu">-</span></li>
+                  <li><strong>Memori:</strong> <span id="spec-rec-ram">-</span></li>
+                  <li><strong>Grafis:</strong> <span id="spec-rec-gpu">-</span></li>
+                  <li><strong>DirectX:</strong> <span id="spec-rec-dx">-</span></li>
+                  <li><strong>Penyimpanan:</strong> <span id="spec-rec-hdd">-</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Info Detail & Beli -->
+        <div class="detail-sidebar">
+          <div>
+            <h2 id="detail-game-title" style="font-size: 28px; font-weight: 800; line-height: 1.2;">Nama Game</h2>
+            <div id="detail-game-developer-sub" style="font-size: 13px; color: var(--color-blue); font-weight: 600; margin-top: 5px; letter-spacing: 0.5px; text-transform: uppercase;">Valve</div>
+            <div class="game-card-genres" id="detail-game-genres" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px;"></div>
+          </div>
+
+          <div class="detail-price-box">
+            <div class="detail-price-val" id="detail-game-price">Rp 0</div>
+            <div id="detail-action-btn-placeholder" style="width: 100%;"></div>
+          </div>
+
+          <!-- User Reviews Section (Moved to Sidebar) -->
+          <div class="reviews-section" style="border-top: 1px solid var(--color-border); padding-top: 20px;">
+            <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 12px; border-left: 4px solid var(--color-blue); padding-left: 8px;">
+              Ulasan Pengguna Terbaru
+            </h3>
+            <div class="user-reviews-list" id="detail-reviews-list">
+              <!-- Dynamic Reviews rendered here -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Apriori Recommendations inside detail view -->
+      <div id="detail-apriori-section" class="recommendations-section" style="border-top: 1px solid var(--color-border); padding-top: 25px; margin-top: 30px;">
+        <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--color-blue);"></i> 
+          Disarankan untuk Anda
+        </h3>
+        <div class="recs-grid" id="detail-recs-grid">
+          <!-- Dynamic Apriori Recommendations rendered here -->
+        </div>
+      </div>
+
+      <!-- Popular Games inside detail view -->
+      <div id="detail-popular-section" class="recommendations-section" style="border-top: 1px solid var(--color-border); padding-top: 25px; margin-top: 25px;">
+        <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-fire" style="color: var(--color-accent);"></i> 
+          Game Populer
+        </h3>
+        <div class="recs-grid" id="detail-popular-grid">
+          <!-- Dynamic Popular Games rendered here -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shopping Cart Drawer -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h2>Keranjang Belanja</h2>
+      <button class="cart-close-btn" id="cart-close-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    
+    <div class="cart-items-list" id="cart-items-container">
+      <!-- Cart items rendered here -->
+    </div>
+
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total:</span>
+        <span id="cart-total-price">Rp 0</span>
+      </div>
+      <button class="btn-primary cart-checkout-btn" id="cart-checkout-btn">
+        <i class="fa-solid fa-cash-register"></i> Lanjutkan Pembayaran
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 STEAM.REC - Apriori Game Recommendation Engine.</p>
+    <p>Dikembangkan untuk demo aturan asosiasi data transaksi pembelian game.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="games.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
